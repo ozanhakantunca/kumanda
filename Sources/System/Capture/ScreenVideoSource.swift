@@ -51,6 +51,8 @@ public final class ScreenVideoSource: VideoSource, @unchecked Sendable {
     private var lastPixelBuffer: CVPixelBuffer?
     private var lastPTS = CMTime.zero
     private var lastFrameUptime: TimeInterval = 0
+    /// A keyframe request re-encodes the last frame once it is this old (no fresh frame to carry it).
+    private var staticFrameAge: TimeInterval = 0.05
     private var streamStartedUptime: TimeInterval = 0
     private var failures = 0
     private var stopWork: DispatchWorkItem?
@@ -127,6 +129,11 @@ public final class ScreenVideoSource: VideoSource, @unchecked Sendable {
             lastFrameUptime = ProcessInfo.processInfo.systemUptime
             submit(pixelBuffer, pts: lastPTS, captureMicros: wallClockMicros())
         }
+    }
+
+    /// For tests: how old the last frame must be before a keyframe request re-encodes it.
+    func setStaticFrameAgeForTesting(_ age: TimeInterval) {
+        queue.sync { staticFrameAge = age }
     }
 
     /// For tests: stops encoder and capture state.
@@ -435,10 +442,10 @@ public final class ScreenVideoSource: VideoSource, @unchecked Sendable {
         forceKeyframe = true
         guard encoder != nil, lastPixelBuffer != nil else { return } // the first captured frame carries it
         let age = ProcessInfo.processInfo.systemUptime - lastFrameUptime
-        if age >= 0.05 {
+        if age >= staticFrameAge {
             reencodeLastFrame()
         } else {
-            queue.asyncAfter(deadline: .now() + (0.05 - age)) { [weak self] in self?.reencodeLastFrame() }
+            queue.asyncAfter(deadline: .now() + (staticFrameAge - age)) { [weak self] in self?.reencodeLastFrame() }
         }
     }
 

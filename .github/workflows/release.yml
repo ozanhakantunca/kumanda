@@ -1,11 +1,10 @@
 name: Release
-# Manual until the signing secrets (KUMANDA_CERT_P12_BASE64, KUMANDA_CERT_P12_PASSWORD) are set.
-# Then add this trigger:
-#   push:
-#     tags: ['v*']
-# While manual, run it from a tag ref (Run workflow > "Use workflow from" > the vX.Y.Z tag):
-# the version check below compares GITHUB_REF_NAME with VERSION.
+# Runs when a vX.Y.Z tag is pushed. Needs the signing secrets KUMANDA_CERT_P12_BASE64 and
+# KUMANDA_CERT_P12_PASSWORD. A manual run must start from a tag ref (Run workflow > "Use workflow
+# from" > the tag): the version check below compares GITHUB_REF_NAME with VERSION.
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,7 +30,8 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Test
-        run: swift test --force-resolved-versions
+        run: scripts/ci-test.sh
+        timeout-minutes: 12
       - name: Configure signing
         shell: bash
         env:

@@ -2,7 +2,32 @@ import CoreVideo
 import Foundation
 import KumandaCore
 import os
+import Testing
+import CoreMedia
 @testable import KumandaSystem
+
+/// Whether the real H.264 encoder can encode one frame within 30 seconds on this machine.
+///
+/// On headless macOS 26 CI machines creating the low-latency session can block forever: VideoToolbox
+/// looks up camera devices through CoreMediaIO, whose XPC request never gets a reply there. Concurrent
+/// tests then wait on the same `dispatch_once` and the whole test process freezes. The probe goes through
+/// that one-time setup first, on its own thread: if it finishes, later sessions skip it; if it hangs,
+/// the tests that need a real encoder are skipped instead.
+let videoToolboxResponds: Bool = {
+    let done = DispatchSemaphore(value: 0)
+    let probe = Thread {
+        let encoder = H264Encoder(settings: .init(bitrate: 4_000_000, frameRate: 30), onFrame: { _, _ in })
+        encoder.encode(SyntheticFrames.nv12(width: 640, height: 360, step: 0), pts: .zero, captureMicros: 0, forceKeyframe: true)
+        encoder.flush()
+        encoder.invalidate()
+        done.signal()
+    }
+    probe.name = "kumanda.videotoolbox-probe"
+    probe.start()
+    return done.wait(timeout: .now() + 30) == .success
+}()
+
+let videoToolboxHangs: Comment = "VTCompressionSessionCreate does not return on this machine (headless CI)"
 
 enum SyntheticFrames {
     /// A NV12 (`420v`) pixel buffer with a diagonal gradient and a block that moves with `step`.

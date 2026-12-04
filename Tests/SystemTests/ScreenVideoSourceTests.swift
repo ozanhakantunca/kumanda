@@ -5,7 +5,7 @@ import KumandaCore
 import Testing
 @testable import KumandaSystem
 
-@Suite struct ScreenVideoSourceTests {
+@Suite(.enabled(if: videoToolboxResponds, videoToolboxHangs)) struct ScreenVideoSourceTests {
     @Test func reportsPermissionMissingWithoutTouchingScreenCaptureKit() {
         let source = ScreenVideoSource(options: .init(), display: .main, stopGracePeriod: 0.2, permissionPollInterval: 0.05,
                                        screenRecordingGranted: { false })
@@ -88,15 +88,17 @@ import Testing
 
     @Test func aFreshFrameCarriesTheKeyframeRequestInsteadOfAReencode() {
         let source = attachedSource()
+        // A wide window, so "fresh" does not depend on how fast this machine encodes (CI is slow).
+        source.setStaticFrameAgeForTesting(1)
         let recorder = EventRecorder()
         _ = source.fanOut.add { recorder.record($0) }
         source.ingestForTesting(SyntheticFrames.nv12(width: 640, height: 360, step: 0))
         #expect(waitUntil { recorder.frames.count == 1 })
 
         source.ingestForTesting(SyntheticFrames.nv12(width: 640, height: 360, step: 1))
-        source.requestKeyframe()                                              // last frame is < 50 ms old
+        source.requestKeyframe()                                              // last frame is still fresh
         source.ingestForTesting(SyntheticFrames.nv12(width: 640, height: 360, step: 2)) // the next real frame takes it
-        settle(0.2)                                                            // the deferred re-encode must find nothing to do
+        settle(1.2)                                                            // the deferred re-encode must find nothing to do
         #expect(recorder.frames.map(\.isKeyframe) == [true, false, true])
         source.detachForTesting()
     }
