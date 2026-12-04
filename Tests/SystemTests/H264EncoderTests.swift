@@ -5,7 +5,7 @@ import Testing
 @testable import KumandaSystem
 
 /// Drives the real VideoToolbox encoder with synthetic NV12 buffers; no Screen Recording needed.
-@Suite struct H264EncoderTests {
+@Suite(.enabled(if: videoToolboxResponds, videoToolboxHangs)) struct H264EncoderTests {
     private func makeEncoder(_ collector: FrameCollector) -> H264Encoder {
         H264Encoder(settings: .init(bitrate: 4_000_000, frameRate: 30),
                     onFrame: { frame, config in collector.add(frame, config) })

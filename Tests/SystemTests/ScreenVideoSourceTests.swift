@@ -5,7 +5,7 @@ import KumandaCore
 import Testing
 @testable import KumandaSystem
 
-@Suite struct ScreenVideoSourceTests {
+@Suite(.enabled(if: videoToolboxResponds, videoToolboxHangs)) struct ScreenVideoSourceTests {
     @Test func reportsPermissionMissingWithoutTouchingScreenCaptureKit() {
         let source = ScreenVideoSource(options: .init(), display: .main, stopGracePeriod: 0.2, permissionPollInterval: 0.05,
                                        screenRecordingGranted: { false })

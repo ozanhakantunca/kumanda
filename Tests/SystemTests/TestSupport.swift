@@ -2,7 +2,33 @@ import CoreVideo
 import Foundation
 import KumandaCore
 import os
+import Testing
+import VideoToolbox
 @testable import KumandaSystem
+
+/// Whether creating a VideoToolbox H.264 session returns within 20 seconds on this machine.
+///
+/// On headless macOS 26 CI machines `VTCompressionSessionCreate` can block forever: it looks up camera
+/// devices through CoreMediaIO, whose XPC request never gets a reply there. Concurrent tests then wait on
+/// the same `dispatch_once` and the whole test process freezes. Tests that need a real encoder are
+/// skipped instead. The probe runs once, on its own thread, so a stuck call blocks nothing else.
+let videoToolboxResponds: Bool = {
+    let done = DispatchSemaphore(value: 0)
+    let probe = Thread {
+        var session: VTCompressionSession?
+        let status = VTCompressionSessionCreate(
+            allocator: nil, width: 64, height: 64, codecType: kCMVideoCodecType_H264,
+            encoderSpecification: nil, imageBufferAttributes: nil, compressedDataAllocator: nil,
+            outputCallback: nil, refcon: nil, compressionSessionOut: &session)
+        if status == noErr, let session { VTCompressionSessionInvalidate(session) }
+        done.signal()
+    }
+    probe.name = "kumanda.videotoolbox-probe"
+    probe.start()
+    return done.wait(timeout: .now() + 20) == .success
+}()
+
+let videoToolboxHangs: Comment = "VTCompressionSessionCreate does not return on this machine (headless CI)"
 
 enum SyntheticFrames {
     /// A NV12 (`420v`) pixel buffer with a diagonal gradient and a block that moves with `step`.
