@@ -11,12 +11,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: swift --version
       - run: swift build --force-resolved-versions
-      - run: swift test --force-resolved-versions
+      - run: scripts/ci-test.sh
+        timeout-minutes: 12
       # Exercise the packaging path (ad-hoc signed here) so it is not first tested at tag time.
       - run: scripts/build-app.sh --arch universal
       - run: scripts/make-dmg.sh

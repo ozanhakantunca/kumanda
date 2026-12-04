@@ -18,7 +18,7 @@ and install Kumanda.app to /Applications (fallback: ~/Applications if unwritable
   --help          Show this help.
   KUMANDA_CLI_BIN_DIR overrides the CLI directory (including for prefix tests).
 
-Requires Command Line Tools with Swift 6+: xcode-select --install
+Requires Command Line Tools with Swift 6.2+: xcode-select --install
 Respects build-app.sh's KUMANDA_SCRATCH_PATH, KUMANDA_SIGN_IDENTITY, and
 KUMANDA_SIGN_KEYCHAIN. Install a stable certificate with create-signing-cert.sh
 first to keep the same signing identity on subsequent local builds.

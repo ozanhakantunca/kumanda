@@ -1,6 +1,6 @@
 # Contributing
 
-Install macOS 14 or later and the Command Line Tools (`xcode-select --install`, Swift 6 or later), then clone the repository. Build and test with:
+Install macOS 14 or later and the Command Line Tools (`xcode-select --install`, Swift 6.2 or later), then clone the repository. Build and test with:
 
 ```sh
 swift build

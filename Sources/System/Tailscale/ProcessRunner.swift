@@ -45,15 +45,17 @@ public struct SystemProcessRunner: ProcessRunning {
         let out = Collected()
         let err = Collected()
         let readers = DispatchGroup()
-        readers.enter()
-        DispatchQueue.global().async {
-            out.data = outPipe.fileHandleForReading.readDataToEndOfFile()
-            readers.leave()
-        }
-        readers.enter()
-        DispatchQueue.global().async {
-            err.data = errPipe.fileHandleForReading.readDataToEndOfFile()
-            readers.leave()
+        // Dedicated threads, not the global queue: when the GCD pool is busy (many blocking callers, a
+        // small CI machine) a queued reader could start late, the child would block on a full pipe and
+        // never exit, and the run would time out. A thread starts reading right away.
+        for (pipe, sink) in [(outPipe, out), (errPipe, err)] {
+            readers.enter()
+            let reader = Thread {
+                sink.data = pipe.fileHandleForReading.readDataToEndOfFile()
+                readers.leave()
+            }
+            reader.name = "kumanda.process-reader"
+            reader.start()
         }
 
         let command = ([URL(fileURLWithPath: executable).lastPathComponent] + arguments).joined(separator: " ")
@@ -66,7 +68,10 @@ public struct SystemProcessRunner: ProcessRunning {
             _ = readers.wait(timeout: .now() + 2)
             throw TailscaleError.timedOut(command)
         }
-        readers.wait()
+        // Bounded: a grandchild that inherited the pipe can keep it open after the child exits.
+        if readers.wait(timeout: .now() + max(timeout, 2)) == .timedOut {
+            throw TailscaleError.timedOut(command)
+        }
         return ProcessOutput(exitCode: process.terminationStatus, stdout: out.data, stderr: String(decoding: err.data, as: UTF8.self))
     }
 }
