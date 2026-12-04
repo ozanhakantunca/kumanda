@@ -125,7 +125,13 @@ public final class KumandaServer: Sendable {
             return (group, task)
         }
         guard let (group, task) = running else { return }
-        _ = hub.close(where: { _ in true }, code: WireCloseCode.goingAway)
+        // Let the 1001 close frames go out before the channels are torn down; on a slow machine the
+        // graceful shutdown could otherwise close a socket before its close frame was written.
+        if hub.close(where: { _ in true }, code: WireCloseCode.goingAway) > 0 {
+            for _ in 0..<50 where hub.viewerCount > 0 {
+                try? await kumandaSleep(.milliseconds(20))
+            }
+        }
         await group.triggerGracefulShutdown()
         let finished = await withTaskGroup(of: Bool.self) { tg in
             tg.addTask { await task.value; return true }
