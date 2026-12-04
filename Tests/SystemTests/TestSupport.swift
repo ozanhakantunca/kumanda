@@ -3,29 +3,28 @@ import Foundation
 import KumandaCore
 import os
 import Testing
-import VideoToolbox
+import CoreMedia
 @testable import KumandaSystem
 
-/// Whether creating a VideoToolbox H.264 session returns within 20 seconds on this machine.
+/// Whether the real H.264 encoder can encode one frame within 30 seconds on this machine.
 ///
-/// On headless macOS 26 CI machines `VTCompressionSessionCreate` can block forever: it looks up camera
-/// devices through CoreMediaIO, whose XPC request never gets a reply there. Concurrent tests then wait on
-/// the same `dispatch_once` and the whole test process freezes. Tests that need a real encoder are
-/// skipped instead. The probe runs once, on its own thread, so a stuck call blocks nothing else.
+/// On headless macOS 26 CI machines creating the low-latency session can block forever: VideoToolbox
+/// looks up camera devices through CoreMediaIO, whose XPC request never gets a reply there. Concurrent
+/// tests then wait on the same `dispatch_once` and the whole test process freezes. The probe goes through
+/// that one-time setup first, on its own thread: if it finishes, later sessions skip it; if it hangs,
+/// the tests that need a real encoder are skipped instead.
 let videoToolboxResponds: Bool = {
     let done = DispatchSemaphore(value: 0)
     let probe = Thread {
-        var session: VTCompressionSession?
-        let status = VTCompressionSessionCreate(
-            allocator: nil, width: 64, height: 64, codecType: kCMVideoCodecType_H264,
-            encoderSpecification: nil, imageBufferAttributes: nil, compressedDataAllocator: nil,
-            outputCallback: nil, refcon: nil, compressionSessionOut: &session)
-        if status == noErr, let session { VTCompressionSessionInvalidate(session) }
+        let encoder = H264Encoder(settings: .init(bitrate: 4_000_000, frameRate: 30), onFrame: { _, _ in })
+        encoder.encode(SyntheticFrames.nv12(width: 640, height: 360, step: 0), pts: .zero, captureMicros: 0, forceKeyframe: true)
+        encoder.flush()
+        encoder.invalidate()
         done.signal()
     }
     probe.name = "kumanda.videotoolbox-probe"
     probe.start()
-    return done.wait(timeout: .now() + 20) == .success
+    return done.wait(timeout: .now() + 30) == .success
 }()
 
 let videoToolboxHangs: Comment = "VTCompressionSessionCreate does not return on this machine (headless CI)"
