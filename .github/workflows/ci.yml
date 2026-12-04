@@ -17,9 +17,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: swift --version
       - run: swift build --force-resolved-versions
-      # `script` gives the tests a terminal, so output is not buffered and a hang shows where it is.
-      - run: script -q /dev/null swift test --force-resolved-versions < /dev/null
-        timeout-minutes: 10
+      - run: scripts/ci-test.sh
+        timeout-minutes: 12
       # Exercise the packaging path (ad-hoc signed here) so it is not first tested at tag time.
       - run: scripts/build-app.sh --arch universal
       - run: scripts/make-dmg.sh
