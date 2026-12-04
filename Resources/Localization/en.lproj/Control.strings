@@ -1,0 +1,27 @@
+/* Kumanda — control plane strings (menu status line and error messages). English is the key text. */
+
+"Ready" = "Ready";
+"Ready · 1 active link" = "Ready · 1 active link";
+"Ready · %@ active links" = "Ready · %@ active links";
+"Checking Tailscale…" = "Checking Tailscale…";
+"Tailscale not set up" = "Tailscale not set up";
+"Port %@ is used by something else" = "Port %@ is used by something else";
+"Port %@ is public (Funnel)" = "Port %@ is public (Funnel)";
+"Missing permission: %@" = "Missing permission: %@";
+
+"Screen Recording" = "Screen Recording";
+"Accessibility" = "Accessibility";
+
+"Tailscale was not found. Install Tailscale and sign in, then run `kumanda setup`." = "Tailscale was not found. Install Tailscale and sign in, then run `kumanda setup`.";
+"Tailscale is not running or not signed in (state: %@). Open Tailscale and sign in, then run `kumanda setup`." = "Tailscale is not running or not signed in (state: %@). Open Tailscale and sign in, then run `kumanda setup`.";
+"HTTPS certificates are not enabled for your tailnet. Turn on HTTPS in the Tailscale admin console (DNS page), then run `kumanda setup`." = "HTTPS certificates are not enabled for your tailnet. Turn on HTTPS in the Tailscale admin console (DNS page), then run `kumanda setup`.";
+"Tailscale is not serving Kumanda on port %@. Run `kumanda setup`." = "Tailscale is not serving Kumanda on port %@. Run `kumanda setup`.";
+"Port %@ is already used by another Tailscale serve entry (%@) and Kumanda never changes it. Free the port or set \"servePort\" in ~/.config/kumanda/config.json, then run `kumanda setup`." = "Port %@ is already used by another Tailscale serve entry (%@) and Kumanda never changes it. Free the port or set \"servePort\" in ~/.config/kumanda/config.json, then run `kumanda setup`.";
+"Port %@ is not served by Kumanda (it points at %@), so it was left alone." = "Port %@ is not served by Kumanda (it points at %@), so it was left alone.";
+"Tailscale Funnel is on for port %@, which would expose Kumanda to the public internet. Turn it off with `tailscale funnel --https=%@ off`, then try again." = "Tailscale Funnel is on for port %@, which would expose Kumanda to the public internet. Turn it off with `tailscale funnel --https=%@ off`, then try again.";
+"Tailscale reported a problem: %@" = "Tailscale reported a problem: %@";
+"Missing permission: %@. Allow Kumanda in System Settings > Privacy & Security, or use Permissions… in the Kumanda menu." = "Missing permission: %@. Allow Kumanda in System Settings > Privacy & Security, or use Permissions… in the Kumanda menu.";
+"Kumanda could not save its link list: %@" = "Kumanda could not save its link list: %@";
+"Streaming server could not start" = "Streaming server could not start";
+"1 viewer connected" = "1 viewer connected";
+"%@ viewers connected" = "%@ viewers connected";

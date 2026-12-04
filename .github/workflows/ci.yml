@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift --version
+      - run: swift build --force-resolved-versions
+      - run: swift test --force-resolved-versions
+      # Exercise the packaging path (ad-hoc signed here) so it is not first tested at tag time.
+      - run: scripts/build-app.sh --arch universal
+      - run: scripts/make-dmg.sh
+      - name: Verify DMG checksum
+        run: cd dist && shasum -a 256 -c Kumanda-*.dmg.sha256
+      - run: ditto -c -k --keepParent dist/Kumanda.app dist/Kumanda.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Kumanda
+          path: dist/Kumanda.zip

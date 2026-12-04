@@ -1,0 +1,15 @@
+.build/
+.build-*/
+.swiftpm/
+dist/
+spikes/*/.build/
+spikes/*/.build-*/
+spikes/*/dist/
+*.p12
+.DS_Store
+xcuserdata/
+
+# Internal planning notes and throwaway prototypes (kept locally, not published)
+docs/PLAN.md
+docs/CONTRACTS.md
+spikes/

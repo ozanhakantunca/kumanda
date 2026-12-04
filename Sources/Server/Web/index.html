@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Kumanda</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-unknown">
+<div id="stage"><canvas id="screen" width="16" height="9"></canvas></div>
+<div id="badges" aria-live="polite"></div>
+<div id="hud" class="off" aria-live="off"></div>
+<div id="conn" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span id="conn-text"></span></div>
+<div id="msg" role="alert" hidden></div>
+<div id="final" role="alert" hidden>
+  <div class="card">
+    <div class="mark" aria-hidden="true">!</div>
+    <h1 id="final-title"></h1>
+    <p id="final-body"></p>
+  </div>
+</div>
+<input id="kbd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter" data-i18n-title="keyboardInput">
+<div id="toolbar">
+  <button type="button" data-act="kbd" data-i18n-title="keyboard">⌨</button>
+  <button type="button" data-key="Escape" data-i18n-title="escape">Esc</button>
+  <button type="button" data-key="Enter" data-i18n-title="enter">⏎</button>
+  <button type="button" data-key="Tab" data-i18n-title="tab">Tab</button>
+  <button type="button" data-act="cmd" id="cmd" data-i18n-title="command">⌘</button>
+  <button type="button" data-act="fit" data-i18n-title="fit" data-i18n="fitLabel">Fit</button>
+  <form id="sendform" autocomplete="off">
+    <input id="sendtext" type="text" data-i18n-placeholder="sendPlaceholder" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit" data-i18n="send">Send</button>
+  </form>
+  <button type="button" data-act="hud" id="hudbtn" data-i18n-title="stats" hidden>i</button>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
