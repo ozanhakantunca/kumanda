@@ -68,7 +68,10 @@ public struct SystemProcessRunner: ProcessRunning {
             _ = readers.wait(timeout: .now() + 2)
             throw TailscaleError.timedOut(command)
         }
-        readers.wait()
+        // Bounded: a grandchild that inherited the pipe can keep it open after the child exits.
+        if readers.wait(timeout: .now() + max(timeout, 2)) == .timedOut {
+            throw TailscaleError.timedOut(command)
+        }
         return ProcessOutput(exitCode: process.terminationStatus, stdout: out.data, stderr: String(decoding: err.data, as: UTF8.self))
     }
 }
