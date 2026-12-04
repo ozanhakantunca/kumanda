@@ -21,8 +21,9 @@ the same tailnet. Nothing to install on the viewing device, no VNC client, no po
 - **Low latency**: hardware H.264 in the browser (WebCodecs), typically 10–20 ms on a local network.
 - **Tailnet only**, with expiring and revocable links.
 
-> **Status: 0.1.0.** Used every day on a headless Mac mini. There is no signed binary release yet;
-> you build it from source with the steps below, which takes a few minutes.
+> **Status: 0.1.1.** Used every day on a headless Mac mini. Download the DMG from
+> [Releases](https://github.com/ozanhakantunca/kumanda/releases/latest), or build from source with the
+> steps below.
 
 ## Requirements
 
@@ -34,7 +35,22 @@ the same tailnet. Nothing to install on the viewing device, no VNC client, no po
 
 ## Install
 
-### 1. Build and install
+### 1. Install
+
+**From the DMG:** download `Kumanda-<version>.dmg` from
+[Releases](https://github.com/ozanhakantunca/kumanda/releases/latest), check it against the `.sha256`
+file next to it, and drag Kumanda to Applications. The app is self-signed, not notarized, so open it the
+first time with right-click → **Open** (or System Settings → Privacy & Security → **Open Anyway**).
+For the `kumanda` command:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s /Applications/Kumanda.app/Contents/MacOS/Kumanda ~/.local/bin/kumanda
+```
+
+Every release is signed with the same certificate, so the permissions stay when you update.
+
+**From source:**
 
 ```sh
 git clone https://github.com/ozanhakantunca/kumanda.git

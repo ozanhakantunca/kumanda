@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.1] - 2026-12-04
+
+First signed release: a DMG is attached to the GitHub release.
+
+### Fixed
+
+- Reading the output of `tailscale` can no longer stall when the machine is busy.
+- Viewers get the "server stopping" close code when Kumanda quits.
+
 ## [0.1.0] - 2026-12-04
 
 First working version.

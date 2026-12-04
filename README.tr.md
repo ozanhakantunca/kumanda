@@ -22,8 +22,9 @@ yönlendirme yok, hesap yok.
 - **Düşük gecikme**: tarayıcıda donanım H.264 (WebCodecs), yerel ağda genelde 10–20 ms.
 - **Yalnızca tailnet içinden**, süreli ve iptal edilebilir linklerle.
 
-> **Durum: 0.1.0.** Ekransız bir Mac mini'de her gün kullanılıyor. Henüz imzalı hazır sürüm yok;
-> aşağıdaki adımlarla kaynaktan derlenir, birkaç dakika sürer.
+> **Durum: 0.1.1.** Ekransız bir Mac mini'de her gün kullanılıyor. DMG'yi
+> [Releases](https://github.com/ozanhakantunca/kumanda/releases/latest) sayfasından indir ya da
+> aşağıdaki adımlarla kaynaktan derle.
 
 ## Gereksinimler
 
@@ -35,7 +36,21 @@ yönlendirme yok, hesap yok.
 
 ## Kurulum
 
-### 1. Derle ve kur
+### 1. Kur
+
+**DMG ile:** [Releases](https://github.com/ozanhakantunca/kumanda/releases/latest) sayfasından
+`Kumanda-<sürüm>.dmg` dosyasını indir, yanındaki `.sha256` dosyasıyla doğrula ve Kumanda'yı
+Uygulamalar'a sürükle. Uygulama kendinden imzalı, Apple onaylı (notarized) değil; ilk açılışta sağ tık →
+**Aç** de (ya da Sistem Ayarları → Gizlilik ve Güvenlik → **Yine de Aç**). `kumanda` komutu için:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s /Applications/Kumanda.app/Contents/MacOS/Kumanda ~/.local/bin/kumanda
+```
+
+Her sürüm aynı sertifikayla imzalanır; güncellemede izinler korunur.
+
+**Kaynaktan:**
 
 ```sh
 git clone https://github.com/ozanhakantunca/kumanda.git
