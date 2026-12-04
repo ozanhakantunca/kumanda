@@ -27,7 +27,7 @@ the same tailnet. Nothing to install on the viewing device, no VNC client, no po
 ## Requirements
 
 - macOS 14 Sonoma or later
-- Xcode Command Line Tools with Swift 6 or later: `xcode-select --install`
+- Xcode Command Line Tools with Swift 6.2 or later (Xcode 26): `xcode-select --install`
 - [Tailscale](https://tailscale.com) on the Mac and on the viewing device, with **MagicDNS** and
   **HTTPS certificates** turned on for your tailnet (Tailscale admin console → DNS)
 - A browser with WebCodecs on the viewing device: current Safari, Chrome, Edge or Firefox

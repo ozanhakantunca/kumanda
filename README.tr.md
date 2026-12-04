@@ -28,7 +28,7 @@ yönlendirme yok, hesap yok.
 ## Gereksinimler
 
 - macOS 14 Sonoma veya sonrası
-- Swift 6 veya sonrasını içeren Xcode Command Line Tools: `xcode-select --install`
+- Swift 6.2 veya sonrasını içeren Xcode Command Line Tools (Xcode 26): `xcode-select --install`
 - Mac'te ve izleyen cihazda [Tailscale](https://tailscale.com). Tailnet'inde **MagicDNS** ve
   **HTTPS sertifikaları** açık olmalı (Tailscale yönetim paneli → DNS)
 - İzleyen cihazda WebCodecs destekli bir tarayıcı: güncel Safari, Chrome, Edge veya Firefox
