@@ -1,5 +1,5 @@
 {
-  "originHash" : "31cca0b1a9f211d310832afea144485f271c5f73091cab31f8432ceb79b69b94",
+  "originHash" : "aa0a558dacfa06c147e6d663bf1b956fa70ffb0cae6833daff7e9ec027033d47",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hummingbird-project/hummingbird-websocket.git",
       "state" : {
-        "revision" : "6c621839a0ae73c99d8a9ce968f48a5b7d5985f2",
-        "version" : "2.8.1"
+        "revision" : "9cb41ceea1fa081f170a75c5e1255cba01dc140b",
+        "version" : "2.8.2"
       }
     },
     {
