@@ -1,5 +1,5 @@
 {
-  "originHash" : "31cca0b1a9f211d310832afea144485f271c5f73091cab31f8432ceb79b69b94",
+  "originHash" : "aa0a558dacfa06c147e6d663bf1b956fa70ffb0cae6833daff7e9ec027033d47",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hummingbird-project/hummingbird.git",
       "state" : {
-        "revision" : "aa61ccf3fe6e6c012823a0c08a45d79855a26ee0",
-        "version" : "2.29.0"
+        "revision" : "036fe3db752b5b48fa207b36f7834d27275605db",
+        "version" : "2.30.0"
       }
     },
     {
